@@ -1,0 +1,4 @@
+Starting deletion script...
+Connecting to mongodb://localhost:27017/gallery
+MongoDB Connected
+Deleted 0 orders.

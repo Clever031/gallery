@@ -1,0 +1,323 @@
+.topup-page {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f3ec;
+    font-family: 'Poppins', 'Noto Sans Thai', sans-serif;
+}
+
+.topup-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    margin-left: 80px;
+    /* Sidebar width */
+}
+
+.topup-card {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.topup-card h1 {
+    font-size: 2rem;
+    color: #2f2a28;
+    margin-bottom: 1rem;
+    text-shadow: none;
+}
+
+.current-balance {
+    font-size: 1.2rem;
+    color: #7a6f66;
+    margin-bottom: 2rem;
+    background: #fdfaf5;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    display: inline-block;
+    font-weight: 500;
+    border: 1px solid #d6bfa6;
+}
+
+.amount-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.amount-btn {
+    padding: 1rem;
+    font-size: 1.2rem;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #2f2a28;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.amount-btn:hover {
+    background: #fdfaf5;
+    border-color: #d6bfa6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+    color: #7a5b3e;
+}
+
+.amount-btn:active {
+    transform: translateY(0);
+}
+
+.custom-amount {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.custom-amount input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background: #fcfcfc;
+}
+
+.custom-amount input:focus {
+    outline: none;
+    border-color: #d6bfa6;
+    background: #fff;
+}
+
+.confirm-btn {
+    padding: 0 2rem;
+    background: linear-gradient(135deg, #e5d3bf 0%, #d6bfa6 100%);
+    color: #2f2a28;
+    border: none;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.confirm-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(214, 191, 166, 0.4);
+}
+
+.confirm-btn:disabled {
+    background: #e0e0e0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    color: #999;
+}
+
+/* ===== PAYMENT MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.payment-modal {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    /* Limit height to keep it within viewport */
+    overflow-y: auto;
+    /* Enable scrolling for overflow content */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Scrollbar for Modal */
+.payment-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.payment-modal::-webkit-scrollbar-track {
+    background: #fafafa;
+    border-radius: 4px;
+}
+
+.payment-modal::-webkit-scrollbar-thumb {
+    background: #d6bfa6;
+    border-radius: 4px;
+}
+
+.payment-modal::-webkit-scrollbar-thumb:hover {
+    background: #c9af92;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: #f7f3ec;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #7a6f66;
+    transition: all 0.2s;
+}
+
+.close-modal-btn:hover {
+    background: #e5d3bf;
+    color: #2f2a28;
+    transform: rotate(90deg);
+}
+
+.payment-modal h2 {
+    font-size: 2rem;
+    color: #2f2a28;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.qr-container {
+    background: #fdfaf5;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    border: 2px dashed #d6bfa6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.qr-image {
+    width: 300px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    background: white;
+    padding: 15px;
+}
+
+.bank-details {
+    background: white;
+    padding: 1.2rem;
+    border-radius: 15px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.bank-details p {
+    margin: 0.5rem 0;
+    color: #7a6f66;
+    font-size: 1rem;
+}
+
+.account-number {
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #e5d3bf 0%, #d6bfa6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+    font-weight: 800;
+    margin: 0.5rem 0 !important;
+}
+
+.upload-section {
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.upload-label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    color: #2f2a28;
+    font-size: 1.1rem;
+}
+
+.file-input-wrapper {
+    position: relative;
+    border: 2px dashed #d6bfa6;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #fff;
+}
+
+.file-input-wrapper:hover {
+    background: #fdfaf5;
+    border-color: #7a5b3e;
+    transform: translateY(-2px);
+}
+
+.file-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    color: #7a6f66;
+}
+
+.file-placeholder span:first-child {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.selected-file-name {
+    color: #27ae60;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.submit-payment-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, #e5d3bf 0%, #d6bfa6 100%);
+    color: #2f2a28;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(214, 191, 166, 0.3);
+}
+
+.submit-payment-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(214, 191, 166, 0.4);
+}

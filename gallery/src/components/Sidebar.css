@@ -1,0 +1,169 @@
+
+/* ===== SIDEBAR STYLES ===== */
+.sidebar {
+  width: 230px; /* ขยายเล็กน้อย */
+  background: #fdf7ef;
+  color: #2f2a28;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 22px;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.08);
+  font-size: 17px; /* เดิม 16px → ขยายขึ้น */
+  position: fixed;
+  left: 0;
+  top: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+  padding: 25px 15px;
+}
+
+/* ===== SIDEBAR HEADER ===== */
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.menu-icon {
+  font-size: 28px; /* เดิม 24px */
+  margin-bottom: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.menu-icon:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: scale(1.12);
+}
+
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px; /* เดิม 18px */
+  font-weight: 600;
+}
+
+.gallery-icon {
+  font-size: 28px; /* เดิม 24px */
+}
+
+.title-text {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .title-text {
+  opacity: 0;
+  display: none;
+}
+
+/* ===== NAVIGATION ITEMS ===== */
+.nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.nav-section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 13px; /* เดิม 12px */
+  font-weight: 700;
+  color: rgba(47, 42, 40, 0.6);
+  margin-bottom: 12px;
+  padding: 0 15px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px; /* เดิม 6px */
+  padding: 13px 16px; /* เดิม 12px 15px */
+  border-radius: 12px; /* เดิม 10px */
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  font-size: 16px; /* เดิม inherit */
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background: rgba(0, 0, 0, 0.04);
+  transform: translateX(6px);
+}
+
+.nav-link.active {
+  background: rgba(217, 193, 169, 0.35);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 22px; /* เดิม 20px */
+  background: #ffd86b;
+  border-radius: 0 2px 2px 0;
+}
+
+.nav-icon {
+  font-size: 22px; /* เดิม 20px */
+  min-width: 26px;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+}
+
+/* ===== SIDEBAR FOOTER ===== */
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 22px;
+}
+
+.profile-link {
+  text-decoration: none;
+  color: #ffd86b;
+  font-weight: 600;
+  font-size: 16px; /* เดิม 15px */
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+.profile-link:hover {
+  color: #ffeaa7;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}

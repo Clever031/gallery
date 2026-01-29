@@ -1,0 +1,108 @@
+.landing-page {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('./landing-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.landing-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Reduced overlay opacity since background already contains design elements */
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.landing-content {
+    text-align: center;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Position content towards the bottom */
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    /* Reduced padding to move button lower (closer to bottom edge) */
+    padding-bottom: 8vh;
+    animation: fadeIn 1.2s ease-out;
+}
+
+/* Logo styles removed as element is gone */
+
+.enter-site-btn {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    /* Reduced size */
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.enter-site-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: #000;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    gap: 1.2rem;
+}
+
+.btn-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.enter-site-btn:hover .btn-icon {
+    transform: translateX(5px);
+}
+
+/* Background Shapes */
+.landing-background,
+.shape,
+.shape-1,
+.shape-2,
+.shape-3 {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .enter-site-btn {
+        padding: 0.8rem 1.6rem;
+        font-size: 1rem;
+    }
+
+    .landing-content {
+        padding-bottom: 8vh;
+    }
+}

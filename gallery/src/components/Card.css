@@ -1,0 +1,473 @@
+/* ===== CARD COMPONENT STYLES ===== */
+.card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== CARD HEADER ===== */
+.card-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1rem;
+  z-index: 2;
+}
+
+.category-badge {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.4rem;
+  border-radius: 50%;
+  font-size: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.category-badge:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== IMAGE CONTAINER ===== */
+.image-container {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ===== FAVORITE BUTTON ===== */
+.favorite-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.favorite-btn:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.favorite-btn.active {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #333;
+}
+
+.favorite-btn.active:hover {
+  background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+}
+
+.image-box {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f7efe3 0%, #e9ddce 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.card:hover .image-box {
+  transform: scale(1.05);
+}
+
+.image-emoji {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease;
+}
+
+.card:hover .image-emoji {
+  transform: scale(1.1);
+}
+
+.card-image-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-image-content {
+  transform: scale(1.1);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.image-overlay.show {
+  opacity: 1;
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #e5d3bf, #d6bfa6);
+  color: #2f2a28;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+}
+
+.view-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  background: linear-gradient(135deg, #d6bfa6, #c3ab93);
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+  padding: 1rem;
+}
+
+/* Title */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 0.4rem 0;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.card:hover .card-title {
+  color: #7a5b3e;
+}
+
+.card-artist {
+  color: #7f8c8d;
+  font-size: 0.85rem;
+  margin: 0 0 0.8rem 0;
+  font-weight: 500;
+}
+
+/* ===== CARD STATS ===== */
+.card-stats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.social-stats {
+  display: flex;
+  gap: 0.5rem;
+  /* Closer gap for social items */
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  /* Increased gap */
+  color: #7f8c8d;
+  font-size: 1.6rem;
+  /* Increased from 0.85rem */
+  font-weight: 700;
+  /* Increased weight for better visibility */
+  transition: all 0.3s ease;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  /* Sligthly larger padding */
+  border-radius: 12px;
+}
+
+.stat:hover {
+  color: #7a5b3e;
+  transform: scale(1.05);
+  background: rgba(214, 191, 166, 0.2);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  /* Increased from 0.8rem */
+}
+
+/* All stat chips use compact sizing */
+
+/* ===== CARD FOOTER ===== */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #ecf0f1;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.price-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.buy-btn {
+  background: #e6d0b3;
+  color: #2f2a28;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.buy-btn:hover {
+  transform: translateY(-2px);
+  background: #dbc2a0;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Owner Actions */
+.owner-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.edit-btn,
+.delete-btn {
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.edit-btn {
+  background: rgba(255, 235, 59, 0.2);
+  color: #f39c12;
+}
+
+.edit-btn:hover {
+  background: rgba(255, 235, 59, 0.4);
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
+}
+
+.delete-btn:hover {
+  background: rgba(231, 76, 60, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ===== CARD ANIMATIONS ===== */
+@keyframes cardFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.card:nth-child(odd) {
+  animation: cardFloat 3s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(even) {
+  animation: cardFloat 3s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .card-content {
+    padding: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .image-container {
+    height: 200px;
+  }
+
+  .image-emoji {
+    font-size: 3.5rem;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: stretch;
+  }
+
+  .buy-btn {
+    width: 100%;
+    padding: 0.8rem;
+  }
+
+  .card-stats {
+    gap: 0.5rem;
+  }
+
+  .stat {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-container {
+    height: 180px;
+  }
+
+  .image-emoji {
+    font-size: 3rem;
+  }
+
+  .card-content {
+    padding: 0.8rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-stats {
+    gap: 0.3rem;
+  }
+
+  .stat {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.3rem;
+  }
+}
+
+.add-cart-btn {
+  background: white;
+  border: 1px solid #e5d3bf;
+  color: #2f2a28;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-cart-btn:hover {
+  background: #f7efe3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== SOLD OUT STYLES ===== */
+.card.sold-out .card-content,
+.card.sold-out .card-footer {
+  opacity: 0.8;
+}
+
+.sold-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  background: rgba(231, 76, 60, 0.9);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  z-index: 5;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid white;
+  pointer-events: none;
+}
+
+.card-image-content.grayscale {
+  filter: grayscale(100%);
+  opacity: 0.8;
+}
